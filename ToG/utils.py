@@ -104,7 +104,7 @@ def clean_relations_bm25_sent(topn_relations, topn_scores, entity_id, head_relat
 
 
 def run_llm(prompt, temperature, max_tokens, opeani_api_keys, engine="gpt-3.5-turbo"):
-    if "llama" in engine.lower():
+    if "deepseek" not in engine.lower():
         openai.api_key = "EMPTY"
         openai.api_base = "http://localhost:8000/v1"  # your local llama server port
         engine = openai.Model.list()["data"][0]["id"]
@@ -144,13 +144,30 @@ def del_unknown_entity(entity_candidates):
 
 
 def clean_scores(string, entity_candidates):
-    scores = re.findall(r'\d+\.\d+', string)
+    print(f"\n[DEBUG] 实体打分 LLM 输出:\n{string}") # 加一行打印看看情况
+    m = re.search(r'^Score:\s*(.*)$', string,re.MULTILINE)
+    scores = []
+    if m:
+        a = m.group(1)
+        scores = re.findall(r'\d+\.\d+',a)
+        print(f"成功进入到改进解析代码段, 此时scores长度{len(scores)}, entity_candidates长度{len(entity_candidates)}")
+    else:
+        scores = re.findall(r'\d+\.\d+', string)
     scores = [float(number) for number in scores]
     if len(scores) == len(entity_candidates):
         return scores
     else:
         print("All entities are created equal.")
         return [1/len(entity_candidates)] * len(entity_candidates)
+
+# def clean_scores(string, entity_candidates):
+#     scores = re.findall(r'\d+\.\d+', string)
+#     scores = [float(number) for number in scores]
+#     if len(scores) == len(entity_candidates):
+#         return scores
+#     else:
+#         print("All entities are created equal.")
+#         return [1/len(entity_candidates)] * len(entity_candidates)
     
 
 def save_2_jsonl(question, answer, cluster_chain_of_entities, file_name):

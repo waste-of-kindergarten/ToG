@@ -1,7 +1,7 @@
 from SPARQLWrapper import SPARQLWrapper, JSON
 from utils import *
 
-SPARQLPATH = "http://192.168.80.12:8890/sparql"  # depend on your own internal address and port, shown in Freebase folder's readme.md
+SPARQLPATH = "http://[2a02:9a0:102:1701::11]:8891/sparql"  # depend on your own internal address and port, shown in Freebase folder's readme.md
 
 # pre-defined sparqls
 sparql_head_relations = """\nPREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT ?relation\nWHERE {\n  ns:%s ?relation ?x .\n}"""
@@ -134,6 +134,21 @@ def relation_search_prune(entity_id, entity_name, pre_relations, pre_head, quest
 
         result = run_llm(prompt, args.temperature_exploration, args.max_length, args.opeani_api_keys, args.LLM_type)
         flag, retrieve_relations_with_scores = clean_relations(result, entity_id, head_relations) 
+        
+        if not flag:
+            print("regenerate clean relations 1")
+            prompt = construct_relation_prune_prompt(question, entity_name, total_relations, args)
+
+            result = run_llm(prompt, args.temperature_exploration, args.max_length, args.opeani_api_keys, args.LLM_type)
+            flag, retrieve_relations_with_scores = clean_relations(result, entity_id, head_relations) 
+         
+         if not flag:
+            print("regenerate clean relations 2")
+            prompt = construct_relation_prune_prompt(question, entity_name, total_relations, args)
+
+            result = run_llm(prompt, args.temperature_exploration, args.max_length, args.opeani_api_keys, args.LLM_type)
+            flag, retrieve_relations_with_scores = clean_relations(result, entity_id, head_relations) 
+         
 
     elif args.prune_tools == "bm25":
         topn_relations, topn_scores = compute_bm25_similarity(question, total_relations, args.width)
