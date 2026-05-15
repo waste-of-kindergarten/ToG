@@ -5,7 +5,7 @@ LLM_type=$2
 
 source $PYTHON_ENV/bin/activate
 
-DATASETS=("webqsp") # "grailqa" "webquestions")
+DATASETS=("webqsp" "grailqa" "webquestions")
 
 for data in "${DATASETS[@]}"; do 
     cd ToG
