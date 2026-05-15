@@ -105,9 +105,12 @@ def clean_relations_bm25_sent(topn_relations, topn_scores, entity_id, head_relat
 
 def run_llm(prompt, temperature, max_tokens, opeani_api_keys, engine=""):
     # if "deepseek" not in engine.lower():
-    openai.api_key = "EMPTY"
-    openai.api_base = "http://10.21.30.54:5050/v1"  # your local llama server port
-    engine = openai.Model.list()["data"][0]["id"]
+    # openai.api_key = "EMPTY"
+    # openai.api_base = "http://10.21.30.54:5050/v1"  # your local llama server port
+    # engine = openai.Model.list()["data"][0]["id"]
+    openai.api_key = "rqsty-sk-7ezgaLfJQ4y+kaE800N/MNtMH0gdHDmPDdgM+ptxjwzM1IrcWCP71Hqz6ya8S7DsFx80g+vlQnWJPljZ4af+okdRogMPjrY1t27g+wxhXgE="
+    openai.api_base = "https://router.requesty.ai/v1"
+    engine = "deepinfra/Qwen/Qwen3-32B"
     # else:
     messages = [{"role":"system","content":"You are an AI assistant that helps people find information."}]
     message_prompt = {"role":"user","content":prompt}
