@@ -13,7 +13,7 @@ for data in "${DATASETS[@]}"; do
     echo "processing $dataname for ToG"
 
     filename=ToG_${dataname}_${LLM_type}
-    python main_freebase.py --dataset $dataname --max_length 2048 --prune_tools llm --LLM_type $LLM_type --start 199
+    python main_freebase.py --dataset $dataname --max_length 2048 --prune_tools llm --LLM_type $LLM_type 
 
     cp ../output/${filename}.jsonl ../tools
     cd ../tools
@@ -36,7 +36,7 @@ for data in "${DATASETS[@]}"; do
     echo "processing $dataname for RoCG"
 
     filename=RoCG_${dataname}_${LLM_type}
-    python gf.py --dataset $dataname --LLM_type $LLM_type --start 199
+    python gf.py --dataset $dataname --LLM_type $LLM_type 
 
     cp ../output/${filename}.jsonl ../tools
     cd ../tools
