@@ -1,0 +1,67 @@
+processing webqsp_200
+Start Running ToG on webqsp_200 dataset.
+
+[DEBUG] 实体打分 LLM 输出:
+<think>
+Okay, let's tackle this question. The user is asking about the type of government Argentina has today. The possible entities are Constitutional republic, Federal republic, Presidential system, and Representative democracy. The relation is location.country.form_of_government.
+
+First, I need to recall what Argentina's government structure is. From what I remember, Argentina is a federal republic. It has a president as the head of state and government, which is typical of a presidential system. However, the term "Federal republic" might be more accurate here because it's a federation of provinces with a central government. 
+
+But wait, some sources might describe it as a presidential republic, which combines elements of a federal system and a presidential system. However, the options given don't have "Presidential republic" but have "Presidential system" and "Federal republic." 
+
+In many contexts, countries like Argentina are classified as federal republics. The United States is a federal republic with a presidential system. So, if the options are between Federal republic and Presidential system, which one is more precise? 
+
+The relation here is location.country.form_of_government. The form of government can be described in different ways. A federal republic is a type of government where power is divided between a central authority and constituent political units (like states or provinces). Argentina's constitution establishes it as a federal republic. 
+
+The Presidential system refers to the separation of powers between the executive and legislative branches, with the president being both head of state and government. Argentina does have a president who is both, so that's part of it. However, the primary classification is usually as a federal republic. 
+
+Looking at the entities provided: Constitutional republic, Federal republic, Presidential system, Representative democracy. 
+
+Constitutional republic would imply a republic with a constitution, which Argentina has. But that's a bit vague. Federal republic is more specific. Presidential system is about the structure of the executive branch. Representative democracy refers to the system where citizens elect representatives. 
+
+Since the question is about the form of government, the most accurate answer would be Federal republic. However, some sources might use "Presidential republic" instead. But given the options, "Federal republic" is the best fit. 
+
+Wait, but the user's previous example had "So Undercover" as the correct answer. In that case, the answer was the one that matched both the actor and producer. Here, the answer needs to match the form of government. 
+
+So, the answer should be Federal republic. Therefore, the score for Federal republic is 1.0, and the others are 0.0.
+</think>
+
+Score: 0.0, 1.0, 0.0, 0.0  
+Argentina is a **Federal republic** (a federation of provinces with a central government), which aligns with the entity "Federal republic." While it also features a **Presidential system** (separation of powers with an elected president), the primary classification under "form of government" is "Federal republic." The other entities ("Constitutional republic," "Representative democracy") are less precise or overlapping descriptions. Thus, "Federal republic" receives 1.0, and the rest 0.0.
+成功进入到改进解析代码段, 此时scores长度4, entity_candidates长度4
+ToG stoped at depth 1.
+Exact Match: 0.0
+right: 0, error: 1
+processing grailqa_200
+Start Running ToG on grailqa_200 dataset.
+depth 1 still not find the answer.
+ToG stoped at depth 2.
+Exact Match: 0.0
+right: 0, error: 1
+processing webquestions_200
+Start Running ToG on webquestions_200 dataset.
+
+[DEBUG] 实体打分 LLM 输出:
+<think>
+Okay, let's tackle this question. The user is asking where the Delaware River starts, and the relation is geography.river.origin. The entities given are Mount Jefferson and West Branch Delaware River.
+
+First, I need to recall where the Delaware River originates. From what I remember, the Delaware River flows through the eastern United States, starting in the Catskill Mountains. The West Branch Delaware River is a tributary that joins the main stem of the Delaware River. Wait, but the actual origin might be considered the confluence of the West Branch and the East Branch, which then form the main Delaware River. However, sometimes the starting point is taken as the highest elevation source, which could be Mount Jefferson. 
+
+Wait, Mount Jefferson is a mountain in New York, part of the Adirondacks. The West Branch Delaware River flows from there. But the main Delaware River is formed by the confluence of the West Branch and the East Branch. So, if the question is about the origin, the West Branch Delaware River might be the entity that starts at Mount Jefferson. But the user's entities are Mount Jefferson and West Branch Delaware River. 
+
+So, the answer would be that the Delaware River starts at the confluence of the West Branch and East Branch, but the highest point might be Mount Jefferson. However, the entity given is West Branch Delaware River. If the question is about the origin of the Delaware River as a whole, then the answer might be the confluence of the two branches, but since the entities are Mount Jefferson and West Branch, perhaps the correct answer is West Branch Delaware River, which starts at Mount Jefferson. 
+
+But the user's previous example had a similar structure where the correct entity was the one that matched both the person and the producer. Here, the question is about the origin, so the answer would be the starting point. If the West Branch Delaware River is the entity that starts at Mount Jefferson, then the score for West Branch Delaware River would be 1.0, and Mount Jefferson would be 0.0. Alternatively, if the origin is Mount Jefferson, then Mount Jefferson would be 1.0. 
+
+I need to check which is correct. According to geographical data, the Delaware River's source is considered to be at the confluence of the West Branch and East Branch. However, the West Branch itself originates at Mount Jefferson. So, if the question is about the origin of the Delaware River, the answer is the confluence, but the entities given don't include that. The available entities are Mount Jefferson and West Branch Delaware River. If the question is about the origin of the West Branch Delaware River, then Mount Jefferson is the answer. But the question is about the Delaware River's origin. 
+
+This is a bit confusing. Maybe the user is considering the West Branch Delaware River as the starting point of the main Delaware River. In that case, the answer would be West Branch Delaware River. But I'm not entirely sure. Given the entities, I think the correct answer is West Branch Delaware River, so its score is 1.0, and Mount Jefferson is 0.0.
+</think>
+
+Score: 0.0, 1.0  
+The Delaware River's origin is traditionally considered the confluence of its West Branch and East Branch. However, the **West Branch Delaware River** is the specific entity that originates at **Mount Jefferson** (though the question focuses on the river's origin, not the mountain). Since the entities provided are "Mount Jefferson" (a geographic feature, not the river itself) and "West Branch Delaware River" (the actual river branch), the correct entity is **West Branch Delaware River** (score: 1.0). "Mount Jefferson" is a source point for the West Branch but not the river's origin as a whole.
+成功进入到改进解析代码段, 此时scores长度2, entity_candidates长度2
+ToG stoped at depth 1.
+Exact Match: 0.0
+right: 0, error: 1
+all done

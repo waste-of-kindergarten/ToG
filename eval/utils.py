@@ -3,7 +3,11 @@ import re
 
 
 def prepare_dataset_for_eval(dataset_name, output_file):
-    if dataset_name == 'cwq':
+    if dataset_name == 'cwq_200':
+        with open('../data/cwq_200.json',encoding='utf-8') as f:
+            datas = json.load(f)
+        question_string = 'question'
+    elif dataset_name == 'cwq':
         with open('../data/cwq.json',encoding='utf-8') as f:
             datas = json.load(f)
         question_string = 'question'
@@ -49,17 +53,17 @@ def prepare_dataset_for_eval(dataset_name, output_file):
 
 def align(dataset_name, question_string, data, ground_truth_datas):
     answer_list= []
-    origin_data = [j for j in ground_truth_datas if j[question_string] == data[question_string]][0]
+    origin_data = [j for j in ground_truth_datas if j[question_string] == data['question']][0]
     if dataset_name == 'cwq':
         if 'answers' in origin_data:
             answers = origin_data["answers"]
+            for answer in answers:
+                alias = answer['aliases']
+                ans = answer['answer']
+                alias.append(ans)
+                answer_list.extend(alias)
         else:
-            answers = origin_data["answer"]
-        for answer in answers:
-            alias = answer['aliases']
-            ans = answer['answer']
-            alias.append(ans)
-            answer_list.extend(alias)
+            answer_list.append(origin_data['answer'])
 
     elif dataset_name == 'webqsp':
         answers = origin_data["Parses"]
@@ -126,7 +130,9 @@ def exact_match(response, answers):
             return True
     return False
 
-def save_result2json(dataset_name, num_right, num_error, total_nums, method):
+import os
+
+def save_result2json(dataset_name, llm_type, output_file, num_right, num_error, total_nums, method):
     results_data = {
         'dataset': dataset_name,
         'method': method,
@@ -134,7 +140,8 @@ def save_result2json(dataset_name, num_right, num_error, total_nums, method):
         'Right Samples': num_right,
         'Error Sampels': num_error
     }
-    with open('ToG_{}_results.json'.format(dataset_name), 'w', encoding='utf-8') as f:
+    name,_ = os.path.splitext(output_file)
+    with open(name + '_results.json', 'w', encoding='utf-8') as f:
         json.dump(results_data, f, ensure_ascii=False, indent=4)
                      
 def extract_content(s):

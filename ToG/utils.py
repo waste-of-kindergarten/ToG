@@ -103,14 +103,12 @@ def clean_relations_bm25_sent(topn_relations, topn_scores, entity_id, head_relat
     return True, relations
 
 
-def run_llm(prompt, temperature, max_tokens, opeani_api_keys, engine="gpt-3.5-turbo"):
-    if "deepseek" not in engine.lower():
-        openai.api_key = "EMPTY"
-        openai.api_base = "http://localhost:8000/v1"  # your local llama server port
-        engine = openai.Model.list()["data"][0]["id"]
-    else:
-        openai.api_key = opeani_api_keys
-
+def run_llm(prompt, temperature, max_tokens, opeani_api_keys, engine=""):
+    # if "deepseek" not in engine.lower():
+    openai.api_key = "EMPTY"
+    openai.api_base = "http://10.21.30.54:5050/v1"  # your local llama server port
+    engine = openai.Model.list()["data"][0]["id"]
+    # else:
     messages = [{"role":"system","content":"You are an AI assistant that helps people find information."}]
     message_prompt = {"role":"user","content":prompt}
     messages.append(message_prompt)
@@ -170,14 +168,16 @@ def clean_scores(string, entity_candidates):
 #         return [1/len(entity_candidates)] * len(entity_candidates)
     
 
-def save_2_jsonl(question, answer, cluster_chain_of_entities, file_name):
+def save_2_jsonl(question, answer, cluster_chain_of_entities, file_name,llm_name):
+    # [ToG 最终输出] 每行一条 JSON：answer -> 键 "results"（Freebase 流程中 main_freebase / half_stop 等均调用此函数）
     dict = {"question":question, "results": answer, "reasoning_chains": cluster_chain_of_entities}
-    with open("ToG_{}.jsonl".format(file_name), "a") as outfile:
+    with open("../output/ToG_{}_{}.jsonl".format(file_name,llm_name), "a") as outfile:
         json_str = json.dumps(dict)
         outfile.write(json_str + "\n")
 
     
 def extract_answer(text):
+    """从 LLM 回复中抽 {} 内片段；供 reasoning() 判 yes 用，不是输出文件里的 results 全文。"""
     start_index = text.find("{")
     end_index = text.find("}")
     if start_index != -1 and end_index != -1:
@@ -193,6 +193,7 @@ def if_true(prompt):
 
 
 def generate_without_explored_paths(question, args):
+    """无图探索（或兜底）时生成最终 results 文本；由 main_freebase path-1 / path-4 写入 save_2_jsonl。"""
     prompt = cot_prompt + "\n\nQ: " + question + "\nA:"
     response = run_llm(prompt, args.temperature_reasoning, args.max_length, args.opeani_api_keys, args.LLM_type)
     return response
@@ -207,7 +208,27 @@ def if_finish_list(lst):
 
 
 def prepare_dataset(dataset_name):
-    if dataset_name == 'cwq':
+    if dataset_name == 'test':
+        with open('../data/test.json',encoding='utf-8') as f:
+            datas = json.load(f)
+        question_string = 'question'
+    elif dataset_name == 'webqsp_200':
+        with open('../data/webqsp_200.json',encoding='utf-8') as f:
+            datas = json.load(f)
+        question_string = 'RawQuestion'
+    elif dataset_name == 'grailqa_200':
+        with open('../data/grailqa_200.json',encoding='utf-8') as f:
+            datas = json.load(f)
+        question_string = 'question'
+    elif dataset_name == 'cwq_200':
+        with open('../data/cwq_200.json',encoding='utf-8') as f:
+            datas = json.load(f)
+        question_string = 'question'
+    elif dataset_name == 'webquestions_200':
+        with open('../data/webquestions_200.json',encoding='utf-8') as f:
+            datas = json.load(f)
+        question_string = 'question'
+    elif dataset_name == 'cwq':
         with open('../data/cwq.json',encoding='utf-8') as f:
             datas = json.load(f)
         question_string = 'question'

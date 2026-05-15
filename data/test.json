@@ -1,0 +1,38 @@
+[
+    {
+        "ID": "WebQTrn-1259_1997cb4922db71983be26e6a509950f4",
+        "compositionality_type": "composition",
+        "created": "2018-02-12T21:58:58",
+        "machine_question": "where did the artist had a concert tour named Country Nation World Tour graduate from college",
+        "question": "Where did the \"Country Nation World Tour\" concert artist go to college?",
+        "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ?c)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\n?c ns:music.artist.concert_tours ns:m.010qhfmm . \n?c ns:people.person.education ?y .\n?y ns:education.education.institution ?x .\n?x ns:common.topic.notable_types ns:m.01y2hnl .\n?y ns:education.education.degree ns:m.019v9k .\n}\n",
+        "webqsp_ID": "WebQTrn-1259",
+        "webqsp_question": "where did brad paisley graduate from college",
+        "topic_entity": {
+            "m.010qhfmm": "Country Nation World Tour",
+            "m.019v9k": "Bachelor's degree"
+        },
+        "answer": "Belmont University",
+        "qid_topic_entity": {
+            "Q17004176": "Country Nation World Tour",
+            "Q163727": "Bachelor's degree"
+        }
+    },
+    {
+        "ID": "WebQTest-1384_744a496b907e407b16bc5d7c197dc3f0",
+        "compositionality_type": "composition",
+        "created": "2018-02-13T05:14:50",
+        "machine_question": "what is the predominant religion in the religious leader is Ovadia Yosef",
+        "question": "What is the predominant religion where the leader is Ovadia Yosef?",
+        "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ?c)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\n?c ns:religion.religious_leadership_jurisdiction.leader ?k .\n?k ns:religion.religious_organization_leadership.leader ns:m.02qmnw . \n?c ns:location.statistical_region.religions ?y .\n?y ns:location.religion_percentage.religion ?x .\n?y ns:location.religion_percentage.percentage ?sk0 .\n}\nORDER BY DESC(xsd:float(?sk0))\nLIMIT 1\n",
+        "webqsp_ID": "WebQTest-1384",
+        "webqsp_question": "what is the predominant religion in israel",
+        "topic_entity": {
+            "m.02qmnw": "Ovadia Yosef"
+        },
+        "answer": "Judaism",
+        "qid_topic_entity": {
+            "Q467172": "Ovadia Yosef"
+        }
+    }
+]

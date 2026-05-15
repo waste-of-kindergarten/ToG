@@ -1,4 +1,32 @@
 # ToG
+
+-------------------------
+自动化测试脚本autorun.sh
+
+1. 
+  a. 在执行前请修改好 utils.py 中的llm的访问方法（传统ToG）；
+  b. 和 gf.py 中的run_llm函数中llm的访问方法（新ToG）;
+  c. 在 gf.py 中有一个全局变量CHUNK, 请根据模型大小自行更改CHUNK的大小，例如我的测试中：
+  
+  \# deepseek-reasoner 100
+  \# 14b 12
+  \# 32b 40
+  \# 70b 60
+
+2. 执行脚本一次会使用特定的LLM， 对ToG和新方法（暂且叫RoCG）运行所有测试集一次, 只要使用的LLM不同，结果不会被覆盖（accuracy在eval中,jsonl在output中）
+
+3. 该脚本已经被测试过一次， 如果有疑问或者bug可以向我反馈
+
+示例: 
+
+```bash
+./autorun.sh /cephyr/users/shihaox/Alvis/naiss/togenv Qwen3-14B
+```
+
+其中第一个参数是python环境路径，第二个参数是LLM_type.
+
+-------------------------
+
 The code for paper: ["Think-on-Graph: Deep and Responsible Reasoning of Large Language Model on Knowledge Graph"](https://arxiv.org/pdf/2307.07697.pdf).
 
 The original repo for ToG is [Here](https://github.com/GasolSun36/ToG).

@@ -23,8 +23,12 @@ def execurte_sparql(sparql_query):
     sparql = SPARQLWrapper(SPARQLPATH)
     sparql.setQuery(sparql_query)
     sparql.setReturnFormat(JSON)
-    results = sparql.query().convert()
-    return results["results"]["bindings"]
+    try:
+        results = sparql.query().convert()
+        return results["results"]["bindings"]
+    except Exception as e:
+        print(e)
+        return []
 
 
 def replace_relation_prefix(relations):
@@ -137,12 +141,13 @@ def relation_search_prune(entity_id, entity_name, pre_relations, pre_head, quest
         
         if not flag:
             print("regenerate clean relations 1")
+            print(prompt)
             prompt = construct_relation_prune_prompt(question, entity_name, total_relations, args)
 
             result = run_llm(prompt, args.temperature_exploration, args.max_length, args.opeani_api_keys, args.LLM_type)
             flag, retrieve_relations_with_scores = clean_relations(result, entity_id, head_relations) 
          
-         if not flag:
+        if not flag:
             print("regenerate clean relations 2")
             prompt = construct_relation_prune_prompt(question, entity_name, total_relations, args)
 
@@ -227,15 +232,19 @@ def update_history(entity_candidates, entity, scores, entity_candidates_id, tota
 
 def half_stop(question, cluster_chain_of_entities, depth, args):
     print("No new knowledge added during search depth %d, stop searching." % depth)
+    # [Freebase 最终 results] 基于已收集的 Knowledge Triplets 让模型生成作答文本
     answer = generate_answer(question, cluster_chain_of_entities, args)
-    save_2_jsonl(question, answer, cluster_chain_of_entities, file_name=args.dataset)
+    # [Freebase 最终 results] 写入 JSONL：dict["results"] == answer（见 utils.save_2_jsonl）
+    save_2_jsonl(question, answer, cluster_chain_of_entities, file_name=args.dataset,llm_name=args.LLM_type)
 
 
-def generate_answer(question, cluster_chain_of_entities, args): 
+def generate_answer(question, cluster_chain_of_entities, args):
+    """生成写入输出 JSON 的 results 字符串（half_stop 路径，answer_prompt）。"""
     prompt = answer_prompt + question + '\n'
     chain_prompt = '\n'.join([', '.join([str(x) for x in chain]) for sublist in cluster_chain_of_entities for chain in sublist])
     prompt += "\nKnowledge Triplets: " + chain_prompt + 'A: '
     result = run_llm(prompt, args.temperature_reasoning, args.max_length, args.opeani_api_keys, args.LLM_type)
+    # 返回值即 main_freebase 经 half_stop 写入的 "results" 字段
     return result
 
 
@@ -257,12 +266,13 @@ def entity_prune(total_entities_id, total_relations, total_candidates, total_top
 
 
 def reasoning(question, cluster_chain_of_entities, args):
+    """若可结束，返回的 response 整段会作为 JSON 的 results 写入（见 main_freebase path-2）。"""
     prompt = prompt_evaluate + question
     chain_prompt = '\n'.join([', '.join([str(x) for x in chain]) for sublist in cluster_chain_of_entities for chain in sublist])
     prompt += "\nKnowledge Triplets: " + chain_prompt + 'A: '
 
     response = run_llm(prompt, args.temperature_reasoning, args.max_length, args.opeani_api_keys, args.LLM_type)
-    
+    # 仅用 {} 内片段判断 yes；落盘时仍保存完整 response 作为 "results"
     result = extract_answer(response)
     if if_true(result):
         return True, response
